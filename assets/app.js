@@ -151,8 +151,8 @@
     const show = (d) => d && els.forEach((el) => {
       const k = el.dataset.gh;
       if (k === "pushed" && d.pushed) {
-        const h = Math.round((Date.now() - new Date(d.pushed)) / 36e5);
-        el.textContent = h < 1 ? "less than an hour ago" : h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
+        const m = Math.max(1, Math.floor((Date.now() - new Date(d.pushed)) / 6e4)), h = Math.max(1, Math.round(m / 60));
+        el.textContent = m < 60 ? `${m} min ago` : h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
       } else if (d[k] != null) el.textContent = d[k];
     });
     let last = keep("localStorage", "gh-last"), data = keep("sessionStorage", "gh");
