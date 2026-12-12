@@ -210,6 +210,14 @@
   htmx.onLoad(init);
   clock();
 
+  /* ---------- top bar: open at the very top, a pill once scrolled ---------- */
+  const bar = $(".topbar");
+  if (bar) {
+    const barState = () => (bar.dataset.top = scrollY < 24 ? "true" : "false");
+    addEventListener("scroll", barState, { passive: true });
+    barState();
+  }
+
   /* ---------- project modal (content loaded by HTMX) ---------- */
   document.addEventListener("htmx:beforeRequest", (e) => {
     const m = $("#modal");
