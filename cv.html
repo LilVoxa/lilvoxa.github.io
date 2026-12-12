@@ -5,39 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV — Needles</title>
   <meta name="description" content="Needles — founder and Rust engineer from France. I design, build and ship fast software end to end, and I like building it with partners.">
-  <meta name="theme-color" content="#880808">
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Needles — Rust engineer & founder">
   <meta property="og:description" content="I design, build and ship fast software, end to end. Rust maximalist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://notneedles.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Inter only stands in where San Francisco is not installed -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme { --color-blood: #880808; --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+    @theme {
+      --color-blood: #880808;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
   </style>
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <div class="ember"></div>
-  <div class="grain"></div>
-
   <!-- top bar: open at the top of the page, a floating pill once scrolled -->
   <header class="topbar" data-top="true">
     <nav class="topbar-nav text-sm" aria-label="Primary">
-      <a href="index.html#top" class="topbar-brand rounded-full px-3 py-1.5 font-semibold">Needles</a>
+      <a href="index.html#top" class="topbar-brand">Needles</a>
       <div class="topbar-links flex items-center gap-1">
-        <a href="index.html#work" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Work</a>
-        <a href="index.html#partners" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Partners</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">CV</a>
+        <a href="index.html#work" class="topbar-link hidden sm:block">Work</a>
+        <a href="index.html#partners" class="topbar-link hidden sm:block">Partners</a>
+        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="topbar-link">CV</a>
       </div>
       <div class="topbar-actions flex items-center gap-1">
-        <button data-palette type="button" class="mono hidden md:flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-white/50 hover:text-white hover:bg-white/10 transition">⌘K</button>
-        <a href="index.html#contact" class="rounded-full px-4 py-1.5 btn-blood text-white font-medium">Contact</a>
+        <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
+        <a href="index.html#contact" class="btn btn-sm btn-red">Contact</a>
       </div>
     </nav>
   </header>
@@ -149,24 +152,24 @@
   </main>
 
   <!-- project modal (filled by HTMX) -->
-  <dialog id="modal" class="glass m-auto w-[min(94vw,820px)] max-h-[88vh] rounded-[2rem] p-0 overflow-hidden backdrop:bg-black/60">
-    <div class="relative max-h-[88vh] overflow-y-auto p-8 sm:p-12">
-      <button data-close type="button" class="absolute right-5 top-5 size-10 rounded-full glass grid place-items-center text-white/70 hover:text-white" aria-label="Close">✕</button>
+  <dialog id="modal" class="modal" aria-label="Project">
+    <div class="modal-scroll">
+      <button data-close type="button" class="icon-btn" aria-label="Close">✕</button>
       <div id="modal-body">
-        <div class="flex items-center gap-3 text-white/50 mono text-sm">loading…</div>
+        <p class="modal-loading">Loading…</p>
       </div>
     </div>
   </dialog>
 
   <!-- command palette -->
-  <dialog id="palette" class="glass mx-auto mt-[18vh] w-[min(92vw,560px)] rounded-3xl p-0 overflow-hidden">
-    <div class="flex items-center gap-3 border-b border-white/10 px-5 py-4 mono">
-      <span class="text-[#ff4d4d]">›</span>
-      <input class="w-full bg-transparent outline-none text-white placeholder:text-white/30" placeholder="type a command: cv, work, telegram, rust…" aria-label="Command">
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <div class="palette-head">
+      <span class="accent">›</span>
+      <input placeholder="type a command: cv, work, telegram, rust…" aria-label="Command">
     </div>
-    <ul class="p-2 max-h-80 overflow-y-auto"></ul>
+    <ul></ul>
   </dialog>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] glass rounded-full px-6 py-3 mono text-sm opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
 </body>
 </html>

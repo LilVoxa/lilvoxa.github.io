@@ -5,246 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Needles — Rust engineer &amp; founder</title>
   <meta name="description" content="Needles — founder and Rust engineer from France. I design, build and ship fast software end to end, and I like building it with partners.">
-  <meta name="theme-color" content="#880808">
+  <meta name="theme-color" content="#000000">
   <meta property="og:title" content="Needles — Rust engineer & founder">
   <meta property="og:description" content="I design, build and ship fast software, end to end. Rust maximalist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://notneedles.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Inter only stands in where San Francisco is not installed -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme { --color-blood: #880808; --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
+    @theme {
+      --color-blood: #880808;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
   </style>
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <!-- boot sequence -->
-  <div id="boot" aria-hidden="true">
-    <div class="mono w-[min(92vw,640px)] text-sm sm:text-base text-white/85 leading-relaxed">
-      <div id="boot-out"></div><span class="caret"></span>
-      <p class="mt-8 text-xs text-white/30">press any key to skip</p>
-    </div>
-  </div>
-
-  <div class="ember"></div>
-  <div class="grain"></div>
-
   <!-- top bar: open at the top of the page, a floating pill once scrolled -->
   <header class="topbar" data-top="true">
     <nav class="topbar-nav text-sm" aria-label="Primary">
-      <a href="index.html#top" class="topbar-brand rounded-full px-3 py-1.5 font-semibold">Needles</a>
+      <a href="index.html#top" class="topbar-brand">Needles</a>
       <div class="topbar-links flex items-center gap-1">
-        <a href="index.html#work" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Work</a>
-        <a href="index.html#partners" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Partners</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">CV</a>
+        <a href="index.html#work" class="topbar-link hidden sm:block">Work</a>
+        <a href="index.html#partners" class="topbar-link hidden sm:block">Partners</a>
+        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="topbar-link">CV</a>
       </div>
       <div class="topbar-actions flex items-center gap-1">
-        <button data-palette type="button" class="mono hidden md:flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-white/50 hover:text-white hover:bg-white/10 transition">⌘K</button>
-        <a href="index.html#contact" class="rounded-full px-4 py-1.5 btn-blood text-white font-medium">Contact</a>
+        <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
+        <a href="index.html#contact" class="btn btn-sm btn-red">Contact</a>
       </div>
     </nav>
   </header>
 
-  <main id="page" class="relative z-10">
+  <main id="page">
     <!-- HERO -->
-    <section id="top" class="min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 pt-28 pb-16 max-w-7xl mx-auto">
-      <div class="reveal mono text-xs sm:text-sm text-white/55 flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-        <span>France · <span data-clock>--:--:--</span> CET</span>
+    <section id="top" class="hero wrap">
+      <p class="kicker">Needles</p>
+      <h1 class="display mt-3">Founder &amp; Rust engineer.</h1>
+      <p class="subhead">I build fast software, end to end.</p>
+      <div class="hero-actions">
+        <a href="#work" class="magnetic btn btn-red">See the work</a>
+        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="link">Read my CV<span class="chev" aria-hidden="true">›</span></a>
       </div>
-      <h1 class="title-xl reveal" data-scramble="Needles">Needles</h1>
-      <p class="reveal mt-8 text-2xl sm:text-4xl font-light tracking-tight text-white/85 max-w-4xl leading-tight">
-        Founder &amp; <span class="font-semibold text-blood-grad">Rust engineer.</span><br class="hidden sm:block">
-        I build <span class="inline-block font-medium text-white" data-rotate="fast software|desktop apps|AI bots|APIs that never sleep|whole products">fast software</span>,
-        end to end.
-      </p>
-      <div class="reveal mt-12 flex flex-wrap gap-4">
-        <a href="#work" class="magnetic btn-blood rounded-full px-7 py-4 font-medium text-white">See the work ↓</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top"
-           class="magnetic glass rounded-full px-7 py-4 font-medium text-white/90 hover:bg-white/10 transition">Read my CV</a>
-      </div>
-      <div class="reveal mt-20 mono text-[11px] tracking-[.3em] uppercase text-white/30 hidden sm:flex items-center gap-3">
-        <span class="h-px w-10 bg-white/20"></span>scroll · or press ⌘K / Ctrl K
-      </div>
+      <p class="hero-meta">France · <span data-clock>--:--:--</span> CET <span class="hidden md:inline">· press <span class="mono">⌘K</span> to jump anywhere</span></p>
     </section>
 
     <!-- STATS -->
-    <section class="px-6 sm:px-10 max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight" data-rust-days>—</div>
-        <div class="mt-2 text-sm text-white/50">days writing Rust<br><span class="mono text-xs text-white/30">since June 2023, before the hype</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight"><span data-count="69.2" data-dec="1" data-lang-rust>0</span><span class="text-[#ff4d4d]">%</span></div>
-        <div class="mt-2 text-sm text-white/50">of my code is Rust<br><span class="mono text-xs text-white/30">the rest is TypeScript &amp; friends</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight" data-gh="repos" data-known="12">—</div>
-        <div class="mt-2 text-sm text-white/50">public repositories<br><span class="mono text-xs text-white/30">live from GitHub</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-xl sm:text-2xl font-bold tracking-tight pt-3" data-gh="pushed" data-known="2026-12-12T06:15:29Z">—</div>
-        <div class="mt-2 text-sm text-white/50">last push to GitHub<br><span class="mono text-xs text-white/30">I ship. Often.</span></div>
+    <section class="wrap" aria-label="Numbers">
+      <div class="stats">
+        <div class="tile stat">
+          <div class="stat-num" data-rust-days>—</div>
+          <div class="stat-cap">days writing Rust<div class="stat-sub">Since June 2023, before the hype.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num"><span data-count="69.2" data-dec="1" data-lang-rust>0</span><span class="pct">%</span></div>
+          <div class="stat-cap">of my code is Rust<div class="stat-sub">The rest is TypeScript &amp; friends.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num" data-gh="repos" data-known="12">—</div>
+          <div class="stat-cap">public repositories<div class="stat-sub">Live from GitHub.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num" data-gh="pushed" data-known="2026-12-12T11:32:30Z" data-known-repo="notneedles.github.io">—</div>
+          <div class="stat-cap">last push<span data-gh-repo></span><div class="stat-sub">I ship. Often.</div></div>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="px-6 sm:px-10 max-w-7xl mx-auto py-32 grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
-      <div class="reveal">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter leading-[.95]">One person.<br>A whole company.<br><span class="text-white/35">Zero excuses.</span></h2>
-      </div>
-      <div class="reveal space-y-6 text-lg text-white/65 leading-relaxed">
-        <p>I'm <span class="text-white font-medium">Needles</span>, an independent founder from France. I run my own company and I do the whole thing myself: product, design, backend, desktop, infrastructure and the late-night deploys.</p>
-        <p>My weapon of choice is <span class="text-white font-medium">Rust</span>. It lets one person build software that is fast, safe and still standing years later. I write it in Neovim, alongside Claude Code and tools I built for myself.</p>
-        <p>I'm not looking for a boss. I'm looking for <span class="text-white font-medium">partners</span>: people with an idea, a market or a problem worth solving, who want someone who ships.</p>
-        <div class="glass rounded-2xl p-5 mono text-sm text-white/75" data-flat="1">
-          <span class="text-[#ff4d4d]">needles@github:~$</span> cat motto.txt<br>Rewrite it in Rust. 🦀
-        </div>
+    <section class="section wrap">
+      <div class="reveal max-w-4xl">
+        <h2 class="headline">One person. A whole company. <span class="muted">Zero excuses.</span></h2>
+        <p class="statement mt-12">I'm <b>Needles</b>, an independent founder from France. I run my own company and do the whole thing myself: <b>product, design, backend, desktop, infrastructure</b> and the late-night deploys.</p>
+        <p class="statement mt-8">My weapon of choice is <b>Rust</b>. It lets one person build software that is <b>fast, safe and still standing years later.</b> I write it in Neovim, alongside Claude Code and tools I built for myself.</p>
+        <p class="body-lg mt-10 max-w-2xl">I'm not looking for a boss. I'm looking for <b>partners</b>: people with an idea, a market or a problem worth solving, who want someone who ships.</p>
+        <p class="motto"><span class="prompt">needles@github:~$</span> cat motto.txt<br>Rewrite it in Rust. 🦀</p>
       </div>
     </section>
 
     <!-- WORK -->
-    <section id="work" class="px-6 sm:px-10 max-w-7xl mx-auto pb-32 scroll-mt-24">
-      <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
-        <div>
-          <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Things I shipped.</h2>
-        </div>
-        <p class="text-white/45 max-w-sm">Click a project to open it. Each one loads on demand with HTMX, no framework, no bundle.</p>
+    <section id="work" class="wrap pb-24 md:pb-36 scroll-mt-24">
+      <div class="reveal mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-6">
+        <h2 class="headline">Things I shipped.</h2>
+        <p class="muted max-w-sm">Open a project for the details. Each one loads on demand with HTMX: no framework, no bundle.</p>
       </div>
 
-      <div class="grid md:grid-cols-6 gap-5">
-        <!-- RustMusic: big -->
-        <button type="button" hx-get="projects/rustmusic.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-8 md:col-span-4 md:row-span-2 text-left reveal group min-h-[380px] flex flex-col overflow-hidden">
-          <div class="flex items-center justify-between mono text-xs text-white/45"><span>Desktop app · Rust · egui</span><span class="text-[#ff6b6b]">v6.3</span></div>
-          <div class="mt-auto">
-            <div class="flex items-end gap-1.5 h-24 mb-8" aria-hidden="true">
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.1s_ease-in-out_infinite] h-10"></span>
-              <span class="w-2 rounded-full bg-[#c21a1a] animate-[pulse_.9s_ease-in-out_infinite] h-20"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.3s_ease-in-out_infinite] h-14"></span>
-              <span class="w-2 rounded-full bg-[#ff4d4d] animate-[pulse_.8s_ease-in-out_infinite] h-24"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.2s_ease-in-out_infinite] h-12"></span>
-              <span class="w-2 rounded-full bg-[#c21a1a] animate-[pulse_1s_ease-in-out_infinite] h-16"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.4s_ease-in-out_infinite] h-8"></span>
-            </div>
-            <h3 class="text-4xl sm:text-5xl font-bold tracking-tighter">RustMusic</h3>
-            <p class="mt-3 text-white/55 max-w-lg">A desktop music player for the music on your computer. Lossless, offline, no account, with its own little HTTP server inside.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-white/80 group-hover:text-white">Open project <span class="transition group-hover:translate-x-1">→</span></span>
+      <div class="work reveal">
+        <!-- RustMusic: the feature tile -->
+        <button type="button" hx-get="projects/rustmusic.html" hx-target="#modal-body" class="tile tile-btn feature">
+          <div>
+            <img class="app-icon" src="https://raw.githubusercontent.com/notneedles/RustMusic/main/assets/icon.png" width="64" height="64" alt="" loading="lazy" onerror="this.remove()">
+            <h3 class="tile-title">RustMusic</h3>
+            <p class="feature-tag">Your music, on your computer. Nothing in the way.</p>
+            <p class="tile-text max-w-md">A desktop music player for the files you already have. No account, no subscription, works offline, with its own little HTTP server inside.</p>
+            <p class="tile-meta mt-6 justify-start"><span>Desktop app · Rust · egui</span><span class="accent">v6.3.0</span></p>
+            <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+          </div>
+          <div class="shot">
+            <img src="https://raw.githubusercontent.com/notneedles/RustMusic/main/docs/screenshots/home.png" width="1280" height="800" loading="lazy"
+                 alt="RustMusic's home page in the dark theme: recently added albums, tracks and the floating player" onerror="this.parentNode.hidden=true">
           </div>
         </button>
 
-        <button type="button" hx-get="projects/botai.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-2 text-left reveal group flex flex-col min-h-[180px]">
-          <div class="mono text-xs text-white/45">Discord · Rust · Claude</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">botai</h3>
-          <p class="mt-1 text-sm text-white/55">An AI bot that runs a whole Discord server by conversation, and can write its own new features.</p>
+        <button type="button" hx-get="projects/grap.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Web + desktop · Rust · egui</span><span class="accent">v0.2.0</span></p>
+          <h3 class="tile-title">G.R.A.P.</h3>
+          <p class="tile-text">Goal, Routine And Progress. Habits and goals, one codebase for the browser, Windows, macOS and Linux.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
         </button>
 
-        <button type="button" hx-get="projects/grap.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-2 text-left reveal group flex flex-col min-h-[180px]">
-          <div class="mono text-xs text-white/45">Web + desktop · Rust · egui</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">G.R.A.P.</h3>
-          <p class="mt-1 text-sm text-white/55">Goal, Routine And Progress. Habits and goals, one codebase for the browser, Windows, macOS and Linux.</p>
+        <button type="button" hx-get="projects/botai.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Discord · Rust · Claude</span></p>
+          <h3 class="tile-title">botai</h3>
+          <p class="tile-text">An AI bot that runs a whole Discord server by conversation, and can write its own new features.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
         </button>
 
-        <button type="button" hx-get="projects/surrealstarter.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-3 text-left reveal group flex flex-col min-h-[200px]">
-          <div class="mono text-xs text-white/45">API · Axum · SurrealDB</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">surrealstarter</h3>
-          <p class="mt-1 text-sm text-white/55">A production-shaped Rust API starter: OAuth2, sessions, rate limiting, tracing, error handling.</p>
+        <button type="button" hx-get="projects/surrealstarter.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>API · Axum · SurrealDB</span></p>
+          <h3 class="tile-title">surrealstarter</h3>
+          <p class="tile-text">A production-shaped Rust API starter: OAuth2, sessions, rate limiting, tracing, error handling.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
         </button>
 
-        <button type="button" hx-get="projects/more.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-3 text-left reveal group flex flex-col min-h-[200px]">
-          <div class="mono text-xs text-white/45">Tools · CLI · Web</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">And more →</h3>
-          <p class="mt-1 text-sm text-white/55">My Neovim workflow, a zero-dependency naval battle, web front-ends, and private client work.</p>
+        <button type="button" hx-get="projects/more.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Tools · CLI · Web</span></p>
+          <h3 class="tile-title">And more.</h3>
+          <p class="tile-text">My Neovim workflow, a zero-dependency naval battle, web front-ends, and private client work.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
         </button>
       </div>
     </section>
 
-    <!-- STACK marquee -->
-    <section class="pb-32">
-      <div class="reveal px-6 sm:px-10 max-w-7xl mx-auto mb-10">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Tools I trust.</h2>
+    <!-- TOOLS -->
+    <section class="pb-24 md:pb-36">
+      <div class="reveal wrap mb-10 md:mb-14">
+        <h2 class="headline">Tools I trust.</h2>
       </div>
-      <div class="marquee overflow-hidden">
-        <div class="flex gap-4 text-xl sm:text-3xl font-semibold text-white/80">
-          <span class="glass rounded-full px-7 py-4">🦀 Rust</span><span class="glass rounded-full px-7 py-4">TypeScript</span><span class="glass rounded-full px-7 py-4">Axum</span><span class="glass rounded-full px-7 py-4">egui</span><span class="glass rounded-full px-7 py-4">Tokio</span><span class="glass rounded-full px-7 py-4">PostgreSQL</span><span class="glass rounded-full px-7 py-4">SurrealDB</span><span class="glass rounded-full px-7 py-4">Valkey</span><span class="glass rounded-full px-7 py-4">Docker</span><span class="glass rounded-full px-7 py-4">Kubernetes · K3s</span><span class="glass rounded-full px-7 py-4">Debian</span><span class="glass rounded-full px-7 py-4">HTMX</span><span class="glass rounded-full px-7 py-4">Tailwind</span><span class="glass rounded-full px-7 py-4">Neovim</span><span class="glass rounded-full px-7 py-4">Claude Code</span>
-          <span class="glass rounded-full px-7 py-4" aria-hidden="true">🦀 Rust</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">TypeScript</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Axum</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">egui</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Tokio</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">PostgreSQL</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">SurrealDB</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Valkey</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Docker</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Kubernetes · K3s</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Debian</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">HTMX</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Tailwind</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Neovim</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Claude Code</span>
+      <div class="marquee">
+        <div>
+          <span class="on">Rust</span><span>TypeScript</span><span>Axum</span><span>egui</span><span>Tokio</span><span>PostgreSQL</span><span>SurrealDB</span><span>Valkey</span><span>Docker</span><span>Kubernetes · K3s</span><span>Debian</span><span>HTMX</span><span>Tailwind</span><span>Neovim</span><span>Claude Code</span>
+          <span class="on" aria-hidden="true">Rust</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Axum</span><span aria-hidden="true">egui</span><span aria-hidden="true">Tokio</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">SurrealDB</span><span aria-hidden="true">Valkey</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kubernetes · K3s</span><span aria-hidden="true">Debian</span><span aria-hidden="true">HTMX</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Neovim</span><span aria-hidden="true">Claude Code</span>
         </div>
       </div>
-      <div class="px-6 sm:px-10 max-w-7xl mx-auto mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mono text-xs" data-langs>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Rust</span><span>69.2%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="69.2" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>TypeScript</span><span>21.6%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="21.6" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>JavaScript</span><span>5.9%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="5.9" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Python</span><span>2.1%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="2.1" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Go</span><span>0.8%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="0.8" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
+      <div class="wrap mt-14">
+        <div class="langs" data-langs>
+          <div><div class="lang-row"><span>Rust</span><span>69.2%</span></div><div class="lang-track"><div data-bar="69.2" class="lang-bar is-rust"></div></div></div>
+          <div><div class="lang-row"><span>TypeScript</span><span>21.6%</span></div><div class="lang-track"><div data-bar="21.6" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>JavaScript</span><span>5.9%</span></div><div class="lang-track"><div data-bar="5.9" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>Python</span><span>2.1%</span></div><div class="lang-track"><div data-bar="2.1" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>Go</span><span>0.8%</span></div><div class="lang-track"><div data-bar="0.8" class="lang-bar"></div></div></div>
+        </div>
       </div>
     </section>
 
     <!-- PARTNERS -->
-    <section id="partners" class="px-6 sm:px-10 max-w-7xl mx-auto pb-32 scroll-mt-24">
-      <div class="reveal mb-12">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Why partners<br><span class="text-white/35">come back.</span></h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">End to end, one owner</h3>
-          <p class="mt-2 text-white/55">From the first sketch to the server it runs on. No hand-offs, no finger pointing. If it breaks, it's mine.</p>
+    <section id="partners" class="wrap pb-24 md:pb-36 scroll-mt-24">
+      <h2 class="reveal headline mb-10 md:mb-14">Why partners <span class="muted">come back.</span></h2>
+      <div class="partners reveal">
+        <div class="tile">
+          <h3>End to end, one owner</h3>
+          <p>From the first sketch to the server it runs on. No hand-offs, no finger pointing. If it breaks, it's mine.</p>
         </div>
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">Built to last</h3>
-          <p class="mt-2 text-white/55">Rust, tests and CI on every project. Software that stays fast and boring in production, the good kind of boring.</p>
+        <div class="tile">
+          <h3>Built to last</h3>
+          <p>Rust, tests and CI on every project. Software that stays fast and boring in production, the good kind of boring.</p>
         </div>
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">Straight talk</h3>
-          <p class="mt-2 text-white/55">You always know where things stand: what's done, what's not, and what it costs. Clear deals, shipped on time.</p>
+        <div class="tile">
+          <h3>Straight talk</h3>
+          <p>You always know where things stand: what's done, what's not, and what it costs. Clear deals, shipped on time.</p>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="px-6 sm:px-10 max-w-7xl mx-auto pb-24 scroll-mt-24">
-      <div class="card glass rounded-[2.5rem] p-10 sm:p-16 text-center reveal overflow-hidden relative" data-flat="1">
-        <div class="absolute inset-x-0 -top-40 mx-auto size-[520px] rounded-full bg-[#880808] blur-[120px] opacity-40 pointer-events-none"></div>
-        <h2 class="relative text-5xl sm:text-8xl font-bold tracking-tighter leading-[.9]">Got an idea?<br><span class="text-blood-grad">Let's build it.</span></h2>
-        <p class="relative mt-6 text-white/55 max-w-xl mx-auto">Partnerships, products, or a problem nobody else could solve. Write to me, I answer fast.</p>
-        <div class="relative mt-10 flex flex-wrap justify-center gap-4">
-          <a href="https://t.me/notneedles" target="_blank" rel="noopener" class="magnetic btn-blood rounded-full px-8 py-4 font-medium text-white">Telegram · @notneedles</a>
-          <a href="https://github.com/notneedles" target="_blank" rel="noopener" class="magnetic glass rounded-full px-8 py-4 font-medium hover:bg-white/10 transition">GitHub · notneedles</a>
+    <section id="contact" class="wrap scroll-mt-24">
+      <div class="contact reveal pt-8 pb-28 md:pb-40">
+        <h2 class="display">Got an idea?<br><span class="accent">Let's build it.</span></h2>
+        <p class="body-lg mt-6 max-w-xl mx-auto">Partnerships, products, or a problem nobody else could solve. Write to me, I answer fast.</p>
+        <div class="contact-actions">
+          <a href="https://t.me/notneedles" target="_blank" rel="noopener" class="magnetic btn btn-red">Telegram · @notneedles</a>
+          <a href="https://github.com/notneedles" target="_blank" rel="noopener" class="magnetic btn btn-gray">GitHub · notneedles</a>
         </div>
       </div>
-      <footer class="mt-16 flex flex-wrap items-center justify-between gap-4 mono text-xs text-white/30">
+      <footer class="footer">
         <span>© 2026 Needles · made with HTML, HTMX &amp; Tailwind · #880808</span>
-        <span>psst — type <span class="text-white/60">rust</span></span>
+        <span>psst — type <b>rust</b></span>
       </footer>
     </section>
   </main>
 
   <!-- project modal (filled by HTMX) -->
-  <dialog id="modal" class="glass m-auto w-[min(94vw,820px)] max-h-[88vh] rounded-[2rem] p-0 overflow-hidden backdrop:bg-black/60">
-    <div class="relative max-h-[88vh] overflow-y-auto p-8 sm:p-12">
-      <button data-close type="button" class="absolute right-5 top-5 size-10 rounded-full glass grid place-items-center text-white/70 hover:text-white" aria-label="Close">✕</button>
+  <dialog id="modal" class="modal" aria-label="Project">
+    <div class="modal-scroll">
+      <button data-close type="button" class="icon-btn" aria-label="Close">✕</button>
       <div id="modal-body">
-        <div class="flex items-center gap-3 text-white/50 mono text-sm">loading…</div>
+        <p class="modal-loading">Loading…</p>
       </div>
     </div>
   </dialog>
 
   <!-- command palette -->
-  <dialog id="palette" class="glass mx-auto mt-[18vh] w-[min(92vw,560px)] rounded-3xl p-0 overflow-hidden">
-    <div class="flex items-center gap-3 border-b border-white/10 px-5 py-4 mono">
-      <span class="text-[#ff4d4d]">›</span>
-      <input class="w-full bg-transparent outline-none text-white placeholder:text-white/30" placeholder="type a command: cv, work, telegram, rust…" aria-label="Command">
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <div class="palette-head">
+      <span class="accent">›</span>
+      <input placeholder="type a command: cv, work, telegram, rust…" aria-label="Command">
     </div>
-    <ul class="p-2 max-h-80 overflow-y-auto"></ul>
+    <ul></ul>
   </dialog>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] glass rounded-full px-6 py-3 mono text-sm opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
 </body>
 </html>

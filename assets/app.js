@@ -12,88 +12,19 @@
   const since = new Date("2023-06-01T00:00:00+02:00");
   const rustDays = () => Math.max(1, Math.floor((Date.now() - since) / 864e5));
 
-  /* ---------- boot intro (once per visit) ---------- */
-  const boot = $("#boot");
-  if (boot) {
-    const finish = () => { boot.classList.add("done"); sessionStorage.setItem("booted", "1"); setTimeout(() => boot.remove(), 900); };
-    if (sessionStorage.getItem("booted") || reduce) { boot.remove(); }
-    else {
-      const out = $("#boot-out");
-      const lines = [
-        ["$ ", "whoami"], ["", "Needles. Rust maximalist."],
-        ["$ ", "cargo run --release portfolio"], ["", "   Compiling needles v2026.12 (#880808)"],
-        ["", "    Finished release [optimized] in 0.42s"],
-      ];
-      let li = 0;
-      const typeLine = () => {
-        if (li >= lines.length) return setTimeout(finish, 450);
-        const [pre, txt] = lines[li++];
-        const row = document.createElement("div");
-        row.innerHTML = `<span class="text-[#ff4d4d]">${pre}</span><span></span>`;
-        out.appendChild(row);
-        const span = row.lastChild; let k = 0;
-        const speed = pre ? 38 : 9;
-        const step = () => { span.textContent = txt.slice(0, ++k); k < txt.length ? setTimeout(step, speed) : setTimeout(typeLine, pre ? 220 : 160); };
-        step();
-      };
-      setTimeout(typeLine, 300);
-      boot.addEventListener("click", finish);
-      addEventListener("keydown", finish, { once: true });
-    }
-  }
-
   /* ---------- per-content init (runs on first load and after every HTMX swap) ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: .12 });
-
-  const glyphs = "!<>-_\\/[]{}—=+*^?#01ABCDEF";
-  const scramble = (el) => {
-    const final = el.dataset.scramble || el.textContent;
-    if (reduce) { el.textContent = final; return; }
-    let f = 0;
-    const run = () => {
-      el.textContent = [...final].map((c, i) => (i < f / 3 ? c : c === " " ? " " : glyphs[Math.random() * glyphs.length | 0])).join("");
-      if (f++ < final.length * 3) requestAnimationFrame(run); else el.textContent = final;
-    };
-    run();
-  };
+  }), { threshold: .08 });
 
   const init = (scope) => {
     $$(".reveal", scope).forEach((el) => io.observe(el));
-    $$("[data-scramble]", scope).forEach((el) => {
-      setTimeout(() => scramble(el), sessionStorage.getItem("booted") ? 150 : 3400);
-      el.addEventListener("mouseenter", () => scramble(el));
-    });
 
-    // rotating words
-    $$("[data-rotate]", scope).forEach((el) => {
-      const words = el.dataset.rotate.split("|"); let i = 0;
-      setInterval(() => {
-        el.animate([{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(8px)", transform: "translateY(-10px)" }], { duration: 300, fill: "forwards" })
-          .onfinish = () => {
-            el.textContent = words[i = (i + 1) % words.length];
-            el.animate([{ opacity: 0, filter: "blur(8px)", transform: "translateY(10px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], { duration: 400, fill: "forwards" });
-          };
-      }, 2600);
-    });
-
-    // 3D tilt + spotlight border
-    $$(".card", scope).forEach((c) => {
-      c.addEventListener("pointermove", (e) => {
-        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        c.style.setProperty("--cx", x + "px"); c.style.setProperty("--cy", y + "px");
-        if (fine && !reduce && !c.dataset.flat)
-          c.style.transform = `perspective(1000px) rotateX(${(.5 - y / r.height) * 7}deg) rotateY(${(x / r.width - .5) * 9}deg) translateZ(0)`;
-      });
-      c.addEventListener("pointerleave", () => (c.style.transform = ""));
-    });
-
-    // magnetic buttons
+    // magnetic buttons: a gentle pull towards the pointer
     if (fine && !reduce) $$(".magnetic", scope).forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .4}px)`;
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .14}px, ${(e.clientY - r.top - r.height / 2) * .2}px)`;
       });
       b.addEventListener("pointerleave", () => (b.style.transform = ""));
     });
@@ -140,20 +71,27 @@
     const base = {};
     els.forEach((el) => {
       const k = el.dataset.gh, v = el.dataset.known;
-      if (k === "pushed" && v && !isNaN(Date.parse(v))) base.pushed = v;
+      if (k === "pushed" && v && !isNaN(Date.parse(v))) { base.pushed = v; if (el.dataset.knownRepo) base.repo = el.dataset.knownRepo; }
       if (k === "repos" && /^\d+$/.test(v || "")) base.repos = +v;
     });
-    // a last push only moves forward: the latest timestamp wins; the repo count comes from the first answer that has one
-    const merge = (...ds) => ({
-      repos: ds.map((d) => d && d.repos).find((n) => n != null),
-      pushed: ds.map((d) => d && d.pushed).filter((t) => t && !isNaN(Date.parse(t))).sort((a, b) => Date.parse(a) - Date.parse(b)).pop(),
-    });
+    const at = (d) => (d && d.pushed && !isNaN(Date.parse(d.pushed)) ? Date.parse(d.pushed) : null);
+    // a last push only moves forward: the latest timestamp wins and its repository name travels with it
+    // (on a tie, the answer that knows the name wins); the repo count comes from the first answer that has one
+    const merge = (...ds) => {
+      const top = ds.filter((d) => at(d) != null).sort((a, b) => at(a) - at(b) || !!a.repo - !!b.repo).pop();
+      return { repos: ds.map((d) => d && d.repos).find((n) => n != null), pushed: top && top.pushed, repo: top && typeof top.repo === "string" ? top.repo : undefined };
+    };
     const show = (d) => d && els.forEach((el) => {
       const k = el.dataset.gh;
       if (k === "pushed" && d.pushed) {
         const m = Math.max(1, Math.floor((Date.now() - new Date(d.pushed)) / 6e4)), h = Math.max(1, Math.round(m / 60));
-        el.textContent = m < 60 ? `${m} min ago` : h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
-      } else if (d[k] != null) el.textContent = d[k];
+        const [n, unit] = m < 60 ? [m, "min ago"] : h < 48 ? [h, "h ago"] : [Math.round(h / 24), "days ago"];
+        el.textContent = n; // the number big, the unit small: the text still reads "N min ago"
+        const u = document.createElement("span");
+        u.className = "stat-unit"; u.textContent = " " + unit;
+        el.append(u);
+        $$("[data-gh-repo]", scope).forEach((r) => (r.textContent = d.repo ? " · " + d.repo : ""));
+      } else if (k === "repos" && d.repos != null) el.textContent = d.repos;
     });
     let last = keep("localStorage", "gh-last"), data = keep("sessionStorage", "gh");
     if (!data) {
@@ -161,7 +99,10 @@
       try {
         const res = await fetch("https://api.github.com/users/notneedles/repos?per_page=100&sort=pushed");
         const r = res.ok ? await res.json() : null;
-        if (Array.isArray(r)) keep("sessionStorage", "gh", data = { repos: r.length, pushed: r.map((x) => x.pushed_at).filter(Boolean).sort().pop() });
+        if (Array.isArray(r)) {
+          const top = r.filter((x) => x && x.pushed_at && !isNaN(Date.parse(x.pushed_at))).sort((a, b) => Date.parse(a.pushed_at) - Date.parse(b.pushed_at)).pop();
+          keep("sessionStorage", "gh", data = { repos: r.length, pushed: top && top.pushed_at, repo: top && typeof top.name === "string" ? top.name : undefined });
+        }
       } catch {}
     }
     if (data) keep("localStorage", "gh-last", last = merge(data, last)); // remembered only from a live answer
@@ -203,7 +144,10 @@
       const [name, pct] = $$("span", row), bar = $("[data-bar]", row);
       if (name) name.textContent = r.name;
       if (pct) pct.textContent = r.pct.toFixed(1) + "%";
-      if (bar) { bar.dataset.bar = r.pct; if (bar.style.width) bar.style.width = r.pct + "%"; } // already grown: go straight to the new width
+      if (bar) {
+        bar.dataset.bar = r.pct; bar.classList.toggle("is-rust", r.name === "Rust"); // red for Rust, grey for the rest
+        if (bar.style.width) bar.style.width = r.pct + "%"; // already grown: go straight to the new width
+      }
     });
   }
 
@@ -254,8 +198,13 @@
       const q = input.value.trim().toLowerCase();
       shown = commands.filter((c) => (c.k + " " + c.d).toLowerCase().includes(q));
       sel = Math.min(sel, Math.max(0, shown.length - 1));
-      list.innerHTML = shown.map((c, i) => `<li data-i="${i}" class="flex items-center justify-between rounded-xl px-4 py-3 cursor-pointer ${i === sel ? "bg-[#880808]/40 text-white" : "text-white/60"}">
-        <span class="mono">› ${c.k}</span><span class="text-xs">${c.d}</span></li>`).join("") || `<li class="px-4 py-3 text-white/40 mono">command not found: ${input.value}</li>`;
+      list.innerHTML = shown.map((c, i) => `<li data-i="${i}" class="pal-item${i === sel ? " is-sel" : ""}">
+        <span class="k">${c.k}</span><span class="d">${c.d}</span></li>`).join("");
+      if (!shown.length) {
+        const li = document.createElement("li");
+        li.className = "pal-empty"; li.textContent = "command not found: " + input.value; // typed text stays text
+        list.replaceChildren(li);
+      }
     };
     const openPal = () => { input.value = ""; sel = 0; render(); pal.showModal(); input.focus(); };
     input.addEventListener("input", () => { sel = 0; render(); });

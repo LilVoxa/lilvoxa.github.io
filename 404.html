@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 — Needles</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="stylesheet" href="/assets/style.css"></head>
-<body class="min-h-screen grid place-items-center">
-<div class="ember"></div><div class="grain"></div>
-<div class="relative z-10 text-center px-6 mono">
-<p class="text-[#ff4d4d]">error[E0404]: page not found</p>
-<h1 class="title-xl mt-4" style="font-family:Inter,sans-serif">404</h1>
-<p class="mt-6 text-white/55">thread 'main' panicked: this page was never compiled.</p>
-<a href="/" class="btn-blood inline-block mt-10 rounded-full px-7 py-4 text-white font-sans">cargo run --bin home</a>
-</div></body></html>
+<body>
+<main class="lost">
+  <div>
+    <p class="lost-err">error[E0404]: page not found</p>
+    <h1 class="lost-code">404</h1>
+    <p class="subhead">thread 'main' panicked: this page was never compiled.</p>
+    <p style="margin-top:40px"><a href="/" class="btn btn-red"><span class="mono">cargo run --bin home</span></a></p>
+  </div>
+</main>
+</body></html>
