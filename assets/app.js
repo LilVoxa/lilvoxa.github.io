@@ -1,4 +1,4 @@
-/* Needles — portfolio interactions. No build step, no framework: HTMX + vanilla JS. */
+/* Lil Voxa — portfolio interactions. No build step, no framework: HTMX + vanilla JS. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
@@ -97,7 +97,7 @@
     if (!data) {
       show(merge(last, base)); // the last good answer or the page's own, while GitHub is asked (it may refuse: 60 calls an hour per IP)
       try {
-        const res = await fetch("https://api.github.com/users/notneedles/repos?per_page=100&sort=pushed");
+        const res = await fetch("https://api.github.com/users/LilVoxa/repos?per_page=100&sort=pushed");
         const r = res.ok ? await res.json() : null;
         if (Array.isArray(r)) {
           const top = r.filter((x) => x && x.pushed_at && !isNaN(Date.parse(x.pushed_at))).sort((a, b) => Date.parse(a.pushed_at) - Date.parse(b.pushed_at)).pop();
@@ -117,7 +117,7 @@
     const ok = (rows) => Array.isArray(rows) && rows.length > 0 && rows.every((r) => r && typeof r.name === "string" && r.name && Number.isFinite(r.pct) && r.pct >= 0 && r.pct <= 100)
       && rows.reduce((s, r) => s + r.pct, 0) <= 100.5 ? rows : null;
     const parse = (txt) => {
-      const lines = txt.split(/\r?\n/), at = lines.findIndex((l) => l.trim() === "needles@github:~$ cat languages.txt"), rows = [];
+      const lines = txt.split(/\r?\n/), at = lines.findIndex((l) => l.trim().endsWith("@github:~$ cat languages.txt")), rows = [];
       if (at < 0) return null;
       for (const l of lines.slice(at + 1)) {
         if (!l.trim()) break;
@@ -130,7 +130,7 @@
     let rows = ok(keep());
     if (!rows) {
       try {
-        const res = await fetch("https://raw.githubusercontent.com/notneedles/notneedles/main/README.md");
+        const res = await fetch("https://raw.githubusercontent.com/LilVoxa/LilVoxa/main/README.md");
         rows = res.ok ? parse(await res.text()) : null;
       } catch {}
       if (!rows) return;
@@ -181,8 +181,8 @@
     { k: "print cv", d: "Save the CV as PDF", run: () => go("cv.html?print=1") },
     { k: "partners", d: "How I work with partners", run: () => go("index.html", "#partners") },
     { k: "contact", d: "Get in touch", run: () => go("index.html", "#contact") },
-    { k: "telegram", d: "Message @notneedles", run: () => open("https://t.me/notneedles", "_blank") },
-    { k: "github", d: "github.com/notneedles", run: () => open("https://github.com/notneedles", "_blank") },
+    { k: "telegram", d: "Message me on Telegram", run: () => open("https://t.me/notneedles", "_blank") },
+    { k: "github", d: "github.com/LilVoxa", run: () => open("https://github.com/LilVoxa", "_blank") },
     { k: "rust", d: "Rewrite it in Rust", run: () => crabs() },
   ];
   const go = (page, hash = "") => {
