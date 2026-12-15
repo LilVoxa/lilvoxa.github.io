@@ -181,7 +181,10 @@
     { k: "print cv", d: "Save the CV as PDF", run: () => go("cv.html?print=1") },
     { k: "partners", d: "How I work with partners", run: () => go("index.html", "#partners") },
     { k: "contact", d: "Get in touch", run: () => go("index.html", "#contact") },
-    { k: "telegram", d: "Message me on Telegram", run: () => open("https://t.me/notneedles", "_blank") },
+    { k: "x", d: "x.com/lilvoxa", run: () => open("https://x.com/lilvoxa", "_blank") },
+    { k: "kick", d: "kick.com/lilvoxa", run: () => open("https://kick.com/lilvoxa", "_blank") },
+    { k: "twitch", d: "twitch.tv/lilvoxa", run: () => open("https://www.twitch.tv/lilvoxa", "_blank") },
+    { k: "tiktok", d: "tiktok.com/@lilvoxa", run: () => open("https://www.tiktok.com/@lilvoxa", "_blank") },
     { k: "github", d: "github.com/LilVoxa", run: () => open("https://github.com/LilVoxa", "_blank") },
     { k: "rust", d: "Rewrite it in Rust", run: () => crabs() },
   ];
