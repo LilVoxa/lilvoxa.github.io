@@ -113,7 +113,7 @@
   async function langStats(scope) {
     const card = $("[data-lang-rust]", scope), grid = $("[data-langs]", scope);
     if (!card && !grid) return;
-    const keep = (v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem("langs") || "null"); sessionStorage.setItem("langs", JSON.stringify(v)); } catch { return null; } };
+    const keep = (v) => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem("langs") || "null"); sessionStorage.setItem("langs", JSON.stringify({ at: Date.now(), rows: v })); } catch { return null; } };
     const ok = (rows) => Array.isArray(rows) && rows.length > 0 && rows.every((r) => r && typeof r.name === "string" && r.name && Number.isFinite(r.pct) && r.pct >= 0 && r.pct <= 100)
       && rows.reduce((s, r) => s + r.pct, 0) <= 100.5 ? rows : null;
     const parse = (txt) => {
@@ -127,14 +127,15 @@
       }
       return ok(rows);
     };
-    let rows = ok(keep());
+    const saved = keep(), old = ok(Array.isArray(saved) ? saved : saved && saved.rows); // a bare array is the older format: no time, so expired
+    let rows = old && saved.at > Date.now() - 300000 ? old : null; // kept 5 minutes, so moving between pages does not refetch
     if (!rows) {
       try {
-        const res = await fetch("https://raw.githubusercontent.com/LilVoxa/LilVoxa/main/README.md");
+        const res = await fetch("https://raw.githubusercontent.com/LilVoxa/LilVoxa/main/README.md", { cache: "no-store" });
         rows = res.ok ? parse(await res.text()) : null;
       } catch {}
-      if (!rows) return;
-      keep(rows);
+      if (rows) keep(rows);
+      else if (!(rows = old)) return; // GitHub unreachable: the last copy whatever its age, else the values typed into the page
     }
     const rust = rows.find((r) => r.name === "Rust");
     if (card && rust) { card.dataset.count = rust.pct.toFixed(1); if (card.counted) card.textContent = rust.pct.toFixed(1); }
