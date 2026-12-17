@@ -4,7 +4,7 @@ My portfolio and CV: **https://lilvoxa.github.io**
 
 Static site, no build step: HTML, [HTMX](https://htmx.org) and [Tailwind CSS](https://tailwindcss.com), hosted on GitHub Pages. Brand colour `#880808`.
 
-- `index.html`: the landing, one screen: my name, one line and the pages
+- `index.html`: the landing, one screen: my name, one line and the pages, over a starfield (`assets/galaxy.js`, a plain-JavaScript port of the Galaxy component from React Bits; WebGL2, this page only, static under reduced motion)
 - `work.html`: things I shipped (project details are loaded on demand with HTMX from `projects/`)
 - `about.html`: about me, live numbers, tools and language bars
 - `contact.html`: where to reach me

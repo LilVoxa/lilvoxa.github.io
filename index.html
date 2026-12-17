@@ -27,8 +27,12 @@
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/galaxy.js" defer></script>
 </head>
 <body>
+  <!-- the starfield behind the landing (this page only) -->
+  <div class="galaxy" data-galaxy aria-hidden="true"><canvas></canvas></div>
+
   <!-- landing: one screen, the name, one line, the pages -->
   <main class="landing">
     <div class="landing-group">

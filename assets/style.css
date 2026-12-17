@@ -55,11 +55,13 @@ body {
 .page-center { flex: 1; display: flex; align-items: center; justify-content: center; }
 
 /* ---------- landing: one screen, one group, centred ---------- */
+.galaxy { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.galaxy canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .landing {
   box-sizing: border-box; min-height: 100vh; min-height: 100dvh;
   display: grid; place-items: center; padding: 32px 28px;
 }
-.landing-group { width: fit-content; max-width: 100%; }
+.landing-group { position: relative; z-index: 1; width: fit-content; max-width: 100%; }
 .landing-name {
   font-size: clamp(3.5rem, 10vw, 7.5rem); line-height: .95; letter-spacing: -.045em; font-weight: 700;
   margin-left: -.04em; /* the L's side bearing: the name lines up optically with the text below */
