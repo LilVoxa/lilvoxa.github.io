@@ -111,7 +111,7 @@
     show(merge(data, last, base));
   }
 
-  // language percentages from the profile README (rewritten daily there); the values typed into the page are the fallback
+  // language percentages from languages.txt in the profile repository (rewritten daily there); the values typed into the page are the fallback
   async function langStats(scope) {
     const card = $("[data-lang-rust]", scope), grid = $("[data-langs]", scope);
     if (!card && !grid) return;
@@ -133,7 +133,7 @@
     let rows = old && saved.at > Date.now() - 300000 ? old : null; // kept 5 minutes, so moving between pages does not refetch
     if (!rows) {
       try {
-        const res = await fetch("https://raw.githubusercontent.com/LilVoxa/LilVoxa/main/README.md", { cache: "no-store" });
+        const res = await fetch("https://raw.githubusercontent.com/LilVoxa/LilVoxa/main/languages.txt", { cache: "no-store" });
         rows = res.ok ? parse(await res.text()) : null;
       } catch {}
       if (rows) keep(rows);
