@@ -5,11 +5,23 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // the home page lives at the bare address: an old link to index.html is tidied in place
-  if (/\/index\.html$/.test(location.pathname)) history.replaceState(history.state, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+  // clean addresses: the home page lives at the bare address and the pages without ".html"
+  // (GitHub Pages serves work.html at /work); an old link is tidied in place
+  const tidy = location.pathname.replace(/\/index\.html$/, "/").replace(/\/(work|about|cv|contact)\.html$/, "/$1");
+  if (tidy !== location.pathname) history.replaceState(history.state, "", tidy + location.search + location.hash);
 
-  htmx.config.globalViewTransitions = true;
-  htmx.config.scrollIntoViewOnBoost = false;
+  // the site used to be one long page: an old link to one of its sections opens that section's page
+  if ($(".landing") && location.hash.length > 1) {
+    const id = location.hash.slice(1);
+    if (id === "top") history.replaceState(history.state, "", location.pathname + location.search);
+    else { location.replace(id === "work" || id === "contact" ? id : "about"); return; }
+  }
+
+  const hx = window.htmx;
+  if (hx) {
+    hx.config.globalViewTransitions = true;
+    hx.config.scrollIntoViewOnBoost = false;
+  }
 
   /* ---------- days writing Rust, since 1 June 2023 ---------- */
   const since = new Date("2023-06-01T00:00:00+02:00");
@@ -22,6 +34,7 @@
 
   const init = (scope) => {
     $$(".reveal", scope).forEach((el) => io.observe(el));
+    $$("[data-rust-days]", scope).forEach((el) => (el.textContent = rustDays().toLocaleString("en")));
 
     // magnetic buttons: a gentle pull towards the pointer
     if (fine && !reduce) $$(".magnetic", scope).forEach((b) => {
@@ -56,13 +69,6 @@
   };
 
   /* ---------- live data ---------- */
-  const clock = () => {
-    const now = new Date(), days = rustDays();
-    $$("[data-rust-days]").forEach((el) => (el.textContent = days.toLocaleString("en")));
-    $$("[data-clock]").forEach((el) => (el.textContent = now.toLocaleTimeString("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit" })));
-  };
-  setInterval(clock, 1000);
-
   async function liveGitHub(scope) {
     const els = $$("[data-gh]", scope);
     if (!els.length) return;
@@ -154,16 +160,30 @@
     });
   }
 
-  htmx.onLoad(init);
-  clock();
+  if (hx) hx.onLoad(init); else init(document.body);
 
-  /* ---------- top bar: open at the very top, a pill once scrolled ---------- */
-  const bar = $(".topbar");
-  if (bar) {
-    const barState = () => (bar.dataset.top = scrollY < 24 ? "true" : "false");
-    addEventListener("scroll", barState, { passive: true });
-    barState();
-  }
+  /* ---------- top bar: open at the very top, a pill once scrolled; the current page marked ---------- */
+  // landing <-> pages are full page loads (the landing has no top bar); between pages HTMX swaps #page
+  // and keeps the history, so the mark and the title follow every swap, back and forward
+  const barState = () => { const bar = $(".topbar"); if (bar) bar.dataset.top = scrollY < 24 ? "true" : "false"; };
+  addEventListener("scroll", barState, { passive: true });
+  barState();
+
+  const current = () => (location.pathname.match(/\/(work|about|cv|contact)(?:\.html)?$/) || [])[1] || "";
+  const markNav = () => $$(".topbar [data-nav]").forEach((a) => {
+    if (a.getAttribute("href") === current()) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  markNav();
+  ["htmx:pushedIntoHistory", "htmx:historyRestore", "htmx:afterSettle"].forEach((t) => document.addEventListener(t, markNav));
+  addEventListener("popstate", () => setTimeout(markNav));
+  // a boosted swap brings the new page's title along
+  document.addEventListener("htmx:afterSwap", (e) => {
+    const x = e.detail.xhr;
+    if (!e.detail.boosted || !x) return;
+    const t = new DOMParser().parseFromString(x.responseText, "text/html").title;
+    if (t) document.title = t;
+  });
 
   /* ---------- project modal (content loaded by HTMX) ---------- */
   document.addEventListener("htmx:beforeRequest", (e) => {
@@ -178,11 +198,12 @@
 
   /* ---------- command palette: Ctrl/⌘ + K ---------- */
   const commands = [
-    { k: "home", d: "Back to the top", run: () => go("./", "#top") },
-    { k: "work", d: "Selected projects", run: () => go("./", "#work") },
-    { k: "cv", d: "Open the CV (print-ready)", run: () => go("cv.html") },
-    { k: "print cv", d: "Save the CV as PDF", run: () => go("cv.html?print=1") },
-    { k: "contact", d: "Get in touch", run: () => go("./", "#contact") },
+    { k: "home", d: "The front page", run: () => go("./") },
+    { k: "work", d: "Things I shipped", run: () => go("work") },
+    { k: "about", d: "Who I am, in numbers and tools", run: () => go("about") },
+    { k: "cv", d: "Open the CV (print-ready)", run: () => go("cv") },
+    { k: "print cv", d: "Save the CV as PDF", run: () => go("cv?print=1") },
+    { k: "contact", d: "Get in touch", run: () => go("contact") },
     { k: "x", d: "x.com/lilvoxa", run: () => open("https://x.com/lilvoxa", "_blank") },
     { k: "kick", d: "kick.com/lilvoxa", run: () => open("https://kick.com/lilvoxa", "_blank") },
     { k: "twitch", d: "twitch.tv/lilvoxa", run: () => open("https://www.twitch.tv/lilvoxa", "_blank") },
@@ -190,10 +211,11 @@
     { k: "github", d: "github.com/LilVoxa", run: () => open("https://github.com/LilVoxa", "_blank") },
     { k: "rust", d: "Rewrite it in Rust", run: () => crabs() },
   ];
-  const go = (page, hash = "") => {
-    const here = page === "./" ? /\/(index\.html)?$/.test(location.pathname) : location.pathname.endsWith(page);
-    if (here && hash) { $(hash)?.scrollIntoView({ behavior: "smooth" }); return; }
-    location.href = page + hash;
+  // on a page with the top bar, its own link does the move (the same HTMX swap); otherwise a normal load
+  const go = (page) => {
+    const a = $$(".topbar [data-nav]").find((l) => l.getAttribute("href") === page);
+    if (a && hx) a.click();
+    else location.href = page;
   };
   const pal = $("#palette");
   if (pal) {

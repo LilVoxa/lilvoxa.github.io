@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lil Voxa — Rust engineer &amp; entrepreneur</title>
-  <meta name="description" content="Lil Voxa — entrepreneur and Rust engineer from France. I design, build and ship fast software end to end, and I like building it with partners.">
+  <title>Lil Voxa — Entrepreneur &amp; Rust engineer</title>
+  <meta name="description" content="Lil Voxa — entrepreneur and Rust engineer from France. I design, build and ship fast software, end to end.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Lil Voxa — Rust engineer & entrepreneur">
-  <meta property="og:description" content="I design, build and ship fast software, end to end. Rust maximalist.">
+  <meta property="og:title" content="Lil Voxa — Entrepreneur & Rust engineer">
+  <meta property="og:description" content="I build fast software, end to end. Rust maximalist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lilvoxa.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,177 +29,25 @@
   <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <!-- top bar: open at the top of the page, a floating pill once scrolled -->
-  <header class="topbar" data-top="true">
-    <nav class="topbar-nav text-sm" aria-label="Primary">
-      <a href="./#top" class="topbar-brand">Lil Voxa</a>
-      <div class="topbar-links flex items-center gap-1">
-        <a href="./#work" class="topbar-link hidden sm:block">Work</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="topbar-link">CV</a>
-      </div>
-      <div class="topbar-actions flex items-center gap-1">
-        <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
-        <a href="./#contact" class="btn btn-sm btn-red">Contact</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="page">
-    <!-- HERO -->
-    <section id="top" class="hero wrap">
-      <p class="kicker">Lil Voxa</p>
-      <h1 class="display mt-3">Entrepreneur &amp; Rust engineer.</h1>
-      <p class="subhead">I build fast software, end to end.</p>
-      <div class="hero-actions">
-        <a href="#work" class="magnetic btn btn-red">See the work</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="link">Read my CV<span class="chev" aria-hidden="true">›</span></a>
-      </div>
-      <p class="hero-meta">France · <span data-clock>--:--:--</span> CET <span class="hidden md:inline">· press <span class="mono">⌘K</span> to jump anywhere</span></p>
-    </section>
-
-    <!-- STATS -->
-    <section class="wrap" aria-label="Numbers">
-      <div class="stats">
-        <div class="tile stat">
-          <div class="stat-num" data-rust-days>—</div>
-          <div class="stat-cap">days writing Rust<div class="stat-sub">Since June 2023, before the hype.</div></div>
-        </div>
-        <div class="tile stat">
-          <div class="stat-num"><span data-count="67.8" data-dec="1" data-lang-rust>0</span><span class="pct">%</span></div>
-          <div class="stat-cap">of my code is Rust<div class="stat-sub">The rest is TypeScript &amp; friends.</div></div>
-        </div>
-        <div class="tile stat">
-          <div class="stat-num" data-gh="repos" data-known="14">—</div>
-          <div class="stat-cap">public repositories<div class="stat-sub">Live from GitHub.</div></div>
-        </div>
-        <div class="tile stat">
-          <div class="stat-num" data-gh="pushed" data-known="2026-12-17T12:39:08Z">—</div>
-          <div class="stat-cap">last push<div class="stat-sub">I ship. Often.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section wrap">
-      <div class="reveal max-w-4xl">
-        <h2 class="headline">One person. A whole company. <span class="muted">Zero excuses.</span></h2>
-        <p class="statement mt-12">I'm <b>Lil Voxa</b>, an independent entrepreneur from France. I've been <b>coding since I was 11</b>. I run my own company and do the whole thing myself: <b>product, design, backend, desktop, infrastructure</b> and the late-night deploys.</p>
-        <p class="statement mt-8">My weapon of choice is <b>Rust</b>. It lets one person build software that is <b>fast, safe and still standing years later.</b> I write it in Neovim, alongside Claude Code and tools I built for myself.</p>
-        <p class="motto"><span class="prompt">voxa@github:~$</span> cat motto.txt<br>Rewrite it in Rust. 🦀</p>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section id="work" class="wrap pb-24 md:pb-36 scroll-mt-24">
-      <div class="reveal mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-6">
-        <h2 class="headline">Things I shipped.</h2>
-        <p class="muted max-w-sm">Open a project for the details. Each one loads on demand with HTMX: no framework, no bundle.</p>
-      </div>
-
-      <div class="work reveal">
-        <!-- RustMusic: the feature tile -->
-        <button type="button" hx-get="projects/rustmusic.html" hx-target="#modal-body" class="tile tile-btn feature">
-          <div>
-            <img class="app-icon" src="https://raw.githubusercontent.com/LilVoxa/RustMusic/main/assets/icon.png" width="64" height="64" alt="" loading="lazy" onerror="this.remove()">
-            <h3 class="tile-title">RustMusic</h3>
-            <p class="feature-tag">Your music, on your computer. Nothing in the way.</p>
-            <p class="tile-text max-w-md">A desktop music player for the files you already have. No account, no subscription, works offline, with its own little HTTP server inside.</p>
-            <p class="tile-meta mt-6 justify-start"><span>Desktop app · Rust · egui</span><span class="accent">v6.3.0</span></p>
-            <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
-          </div>
-          <div class="shot">
-            <img src="https://raw.githubusercontent.com/LilVoxa/RustMusic/main/docs/screenshots/home.png" width="1280" height="800" loading="lazy"
-                 alt="RustMusic's home page in the dark theme: recently added albums, tracks and the floating player" onerror="this.parentNode.hidden=true">
-          </div>
-        </button>
-
-        <button type="button" hx-get="projects/grap.html" hx-target="#modal-body" class="tile tile-btn">
-          <p class="tile-meta"><span>Web + desktop · Rust · egui</span><span class="accent">v0.2.0</span></p>
-          <h3 class="tile-title">G.R.A.P.</h3>
-          <p class="tile-text">Goal, Routine And Progress. Habits and goals, one codebase for the browser, Windows, macOS and Linux.</p>
-          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
-        </button>
-
-        <button type="button" hx-get="projects/botai.html" hx-target="#modal-body" class="tile tile-btn">
-          <p class="tile-meta"><span>Discord · Rust · Claude</span></p>
-          <h3 class="tile-title">botai</h3>
-          <p class="tile-text">An AI bot that runs a whole Discord server by conversation, and can write its own new features.</p>
-          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
-        </button>
-
-        <button type="button" hx-get="projects/surrealstarter.html" hx-target="#modal-body" class="tile tile-btn">
-          <p class="tile-meta"><span>API · Axum · SurrealDB</span></p>
-          <h3 class="tile-title">surrealstarter</h3>
-          <p class="tile-text">A production-shaped Rust API starter: OAuth2, sessions, rate limiting, tracing, error handling.</p>
-          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
-        </button>
-
-        <button type="button" hx-get="projects/more.html" hx-target="#modal-body" class="tile tile-btn">
-          <p class="tile-meta"><span>Tools · CLI · Web</span></p>
-          <h3 class="tile-title">And more.</h3>
-          <p class="tile-text">My Neovim workflow, a zero-dependency naval battle, web front-ends, and private client work.</p>
-          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
-        </button>
-      </div>
-    </section>
-
-    <!-- TOOLS -->
-    <section class="pb-24 md:pb-36">
-      <div class="reveal wrap mb-10 md:mb-14">
-        <h2 class="headline">Tools I trust.</h2>
-      </div>
-      <div class="marquee">
-        <div>
-          <span class="on">Rust</span><span>TypeScript</span><span>Axum</span><span>egui</span><span>Tokio</span><span>PostgreSQL</span><span>SurrealDB</span><span>Valkey</span><span>Docker</span><span>Kubernetes · K3s</span><span>Debian</span><span>HTMX</span><span>Tailwind</span><span>Neovim</span><span>Claude Code</span>
-          <span class="on" aria-hidden="true">Rust</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Axum</span><span aria-hidden="true">egui</span><span aria-hidden="true">Tokio</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">SurrealDB</span><span aria-hidden="true">Valkey</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kubernetes · K3s</span><span aria-hidden="true">Debian</span><span aria-hidden="true">HTMX</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Neovim</span><span aria-hidden="true">Claude Code</span>
-        </div>
-      </div>
-      <div class="wrap mt-14">
-        <div class="langs" data-langs>
-          <div><div class="lang-row"><span>Rust</span><span>67.8%</span></div><div class="lang-track"><div data-bar="67.8" class="lang-bar is-rust"></div></div></div>
-          <div><div class="lang-row"><span>TypeScript</span><span>23.5%</span></div><div class="lang-track"><div data-bar="23.5" class="lang-bar"></div></div></div>
-          <div><div class="lang-row"><span>JavaScript</span><span>5.5%</span></div><div class="lang-track"><div data-bar="5.5" class="lang-bar"></div></div></div>
-          <div><div class="lang-row"><span>Python</span><span>2.0%</span></div><div class="lang-track"><div data-bar="2.0" class="lang-bar"></div></div></div>
-          <div><div class="lang-row"><span>Go</span><span>0.7%</span></div><div class="lang-track"><div data-bar="0.7" class="lang-bar"></div></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="wrap scroll-mt-24">
-      <div class="contact reveal pt-8 pb-28 md:pb-40">
-        <h2 class="display">Got an idea?<br><span class="accent">Let's build it.</span></h2>
-        <p class="body-lg mt-6 max-w-xl mx-auto">Partnerships, products, or a problem nobody else could solve. Write to me on X, I answer fast.</p>
-        <div class="contact-actions">
-          <a href="https://x.com/lilvoxa" target="_blank" rel="noopener" class="magnetic btn btn-gray btn-icon" aria-label="X · @lilvoxa" title="X · @lilvoxa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-          <a href="https://kick.com/lilvoxa" target="_blank" rel="noopener" class="magnetic btn btn-gray btn-icon" aria-label="Kick · lilvoxa" title="Kick · lilvoxa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg></a>
-          <a href="https://www.twitch.tv/lilvoxa" target="_blank" rel="noopener" class="magnetic btn btn-gray btn-icon" aria-label="Twitch · lilvoxa" title="Twitch · lilvoxa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg></a>
-          <a href="https://www.tiktok.com/@lilvoxa" target="_blank" rel="noopener" class="magnetic btn btn-gray btn-icon" aria-label="TikTok · @lilvoxa" title="TikTok · @lilvoxa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-          <a href="https://github.com/LilVoxa" target="_blank" rel="noopener" class="magnetic btn btn-gray btn-icon" aria-label="GitHub · LilVoxa" title="GitHub · LilVoxa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-        </div>
-      </div>
-      <footer class="footer">
-        <span>© 2026 Lil Voxa · made with HTML, HTMX &amp; Tailwind · #880808</span>
-        <span>psst — type <b>rust</b></span>
-      </footer>
-    </section>
-  </main>
-
-  <!-- project modal (filled by HTMX) -->
-  <dialog id="modal" class="modal" aria-label="Project">
-    <div class="modal-scroll">
-      <button data-close type="button" class="icon-btn" aria-label="Close">✕</button>
-      <div id="modal-body">
-        <p class="modal-loading">Loading…</p>
-      </div>
+  <!-- landing: one screen, the name, one line, the pages -->
+  <main class="landing">
+    <div class="landing-group">
+      <h1 class="landing-name">Lil Voxa</h1>
+      <p class="landing-cap">Entrepreneur &amp; Rust engineer. I build fast software, end to end.</p>
+      <nav class="landing-nav" aria-label="Pages">
+        <a href="work">Work</a>
+        <a href="about">About</a>
+        <a href="cv">CV</a>
+        <a href="contact">Contact</a>
+      </nav>
     </div>
-  </dialog>
+  </main>
 
   <!-- command palette -->
   <dialog id="palette" class="palette" aria-label="Command palette">
     <div class="palette-head">
       <span class="accent">›</span>
-      <input placeholder="type a command: cv, work, twitch, rust…" aria-label="Command">
+      <input placeholder="type a command: work, about, cv, rust…" aria-label="Command">
     </div>
     <ul></ul>
   </dialog>

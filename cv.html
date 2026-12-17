@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV — Lil Voxa</title>
-  <meta name="description" content="Lil Voxa — entrepreneur and Rust engineer from France. I design, build and ship fast software end to end, and I like building it with partners.">
+  <meta name="description" content="CV of Lil Voxa — entrepreneur and Rust software engineer from France: experience, languages, stack and tools. Print-ready.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Lil Voxa — Rust engineer & entrepreneur">
-  <meta property="og:description" content="I design, build and ship fast software, end to end. Rust maximalist.">
+  <meta property="og:title" content="CV — Lil Voxa">
+  <meta property="og:description" content="Entrepreneur · Rust software engineer. Print-ready CV.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://lilvoxa.github.io/">
+  <meta property="og:url" content="https://lilvoxa.github.io/cv">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>document.documentElement.classList.add("js")</script>
   <!-- Inter only stands in where San Francisco is not installed -->
@@ -29,22 +29,23 @@
   <script src="assets/app.js" defer></script>
 </head>
 <body>
-  <!-- top bar: open at the top of the page, a floating pill once scrolled -->
+  <!-- top bar: open at the top of the page, a floating pill once scrolled; links swap #page with HTMX, the name goes home with a full load -->
   <header class="topbar" data-top="true">
-    <nav class="topbar-nav text-sm" aria-label="Primary">
-      <a href="./#top" class="topbar-brand">Lil Voxa</a>
-      <div class="topbar-links flex items-center gap-1">
-        <a href="./#work" class="topbar-link hidden sm:block">Work</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="topbar-link">CV</a>
+    <nav class="topbar-nav text-sm" aria-label="Primary" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top">
+      <a href="./" hx-boost="false" class="topbar-brand">Lil Voxa</a>
+      <div class="topbar-links flex items-center">
+        <a href="work" data-nav class="topbar-link">Work</a>
+        <a href="about" data-nav class="topbar-link">About</a>
+        <a href="cv" data-nav class="topbar-link">CV</a>
       </div>
       <div class="topbar-actions flex items-center gap-1">
         <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
-        <a href="./#contact" class="btn btn-sm btn-red">Contact</a>
+        <a href="contact" data-nav class="btn btn-sm btn-red">Contact</a>
       </div>
     </nav>
   </header>
-
-    <main id="page" class="relative z-10 px-4 sm:px-8 pt-28 pb-24">
+  <main id="page" class="page" hx-history-elt>
+    <div class="px-4 sm:px-8 pb-24">
     <div class="no-print sheet mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 reveal">
       <a href="./" class="glass rounded-full px-5 py-2.5 text-sm text-white/75 hover:text-white transition">← Portfolio</a>
       <button type="button" onclick="print()" class="magnetic btn-blood rounded-full px-6 py-2.5 text-sm font-medium text-white">Download PDF ↓</button>
@@ -148,6 +149,7 @@
         <span>Rewrite it in Rust. 🦀</span><span class="accent">#880808</span>
       </footer>
     </article>
+    </div>
   </main>
 
   <!-- project modal (filled by HTMX) -->

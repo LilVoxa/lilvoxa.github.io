@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Lil Voxa</title>
+  <meta name="description" content="Lil Voxa — independent entrepreneur from France, coding since 11, writing Rust since June 2023. One person, a whole company.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="About — Lil Voxa">
+  <meta property="og:description" content="One person. A whole company. Zero excuses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lilvoxa.github.io/about">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Inter only stands in where San Francisco is not installed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-blood: #880808;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <!-- top bar: open at the top of the page, a floating pill once scrolled; links swap #page with HTMX, the name goes home with a full load -->
+  <header class="topbar" data-top="true">
+    <nav class="topbar-nav text-sm" aria-label="Primary" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top">
+      <a href="./" hx-boost="false" class="topbar-brand">Lil Voxa</a>
+      <div class="topbar-links flex items-center">
+        <a href="work" data-nav class="topbar-link">Work</a>
+        <a href="about" data-nav class="topbar-link">About</a>
+        <a href="cv" data-nav class="topbar-link">CV</a>
+      </div>
+      <div class="topbar-actions flex items-center gap-1">
+        <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
+        <a href="contact" data-nav class="btn btn-sm btn-red">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="page" class="page" hx-history-elt>
+    <!-- ABOUT -->
+    <section class="wrap">
+      <div class="reveal max-w-4xl">
+        <h1 class="headline">One person. A whole company. <span class="muted">Zero excuses.</span></h1>
+        <p class="statement mt-12">I'm <b>Lil Voxa</b>, an independent entrepreneur from France. I've been <b>coding since I was 11</b>. I run my own company and do the whole thing myself: <b>product, design, backend, desktop, infrastructure</b> and the late-night deploys.</p>
+        <p class="statement mt-8">My weapon of choice is <b>Rust</b>. It lets one person build software that is <b>fast, safe and still standing years later.</b> I write it in Neovim, alongside Claude Code and tools I built for myself.</p>
+        <p class="motto"><span class="prompt">voxa@github:~$</span> cat motto.txt<br>Rewrite it in Rust. 🦀</p>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="wrap section-gap" aria-label="Numbers">
+      <div class="stats">
+        <div class="tile stat">
+          <div class="stat-num" data-rust-days>—</div>
+          <div class="stat-cap">days writing Rust<div class="stat-sub">Since June 2023, before the hype.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num"><span data-count="67.8" data-dec="1" data-lang-rust>0</span><span class="pct">%</span></div>
+          <div class="stat-cap">of my code is Rust<div class="stat-sub">The rest is TypeScript &amp; friends.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num" data-gh="repos" data-known="14">—</div>
+          <div class="stat-cap">public repositories<div class="stat-sub">Live from GitHub.</div></div>
+        </div>
+        <div class="tile stat">
+          <div class="stat-num" data-gh="pushed" data-known="2026-12-17T13:21:17Z">—</div>
+          <div class="stat-cap">last push<div class="stat-sub">I ship. Often.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="section-gap page-body">
+      <div class="reveal wrap mb-10 md:mb-14">
+        <h2 class="headline">Tools I trust.</h2>
+      </div>
+      <div class="marquee">
+        <div>
+          <span class="on">Rust</span><span>TypeScript</span><span>Axum</span><span>egui</span><span>Tokio</span><span>PostgreSQL</span><span>SurrealDB</span><span>Valkey</span><span>Docker</span><span>Kubernetes · K3s</span><span>Debian</span><span>HTMX</span><span>Tailwind</span><span>Neovim</span><span>Claude Code</span>
+          <span class="on" aria-hidden="true">Rust</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Axum</span><span aria-hidden="true">egui</span><span aria-hidden="true">Tokio</span><span aria-hidden="true">PostgreSQL</span><span aria-hidden="true">SurrealDB</span><span aria-hidden="true">Valkey</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Kubernetes · K3s</span><span aria-hidden="true">Debian</span><span aria-hidden="true">HTMX</span><span aria-hidden="true">Tailwind</span><span aria-hidden="true">Neovim</span><span aria-hidden="true">Claude Code</span>
+        </div>
+      </div>
+      <div class="wrap mt-14">
+        <div class="langs" data-langs>
+          <div><div class="lang-row"><span>Rust</span><span>67.8%</span></div><div class="lang-track"><div data-bar="67.8" class="lang-bar is-rust"></div></div></div>
+          <div><div class="lang-row"><span>TypeScript</span><span>23.5%</span></div><div class="lang-track"><div data-bar="23.5" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>JavaScript</span><span>5.5%</span></div><div class="lang-track"><div data-bar="5.5" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>Python</span><span>2.0%</span></div><div class="lang-track"><div data-bar="2.0" class="lang-bar"></div></div></div>
+          <div><div class="lang-row"><span>Go</span><span>0.7%</span></div><div class="lang-track"><div data-bar="0.7" class="lang-bar"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer class="footer">
+        <span>© 2026 Lil Voxa · made with HTML, HTMX &amp; Tailwind · #880808</span>
+        <span>psst — type <b>rust</b></span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- project modal (filled by HTMX) -->
+  <dialog id="modal" class="modal" aria-label="Project">
+    <div class="modal-scroll">
+      <button data-close type="button" class="icon-btn" aria-label="Close">✕</button>
+      <div id="modal-body">
+        <p class="modal-loading">Loading…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- command palette -->
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <div class="palette-head">
+      <span class="accent">›</span>
+      <input placeholder="type a command: work, about, cv, rust…" aria-label="Command">
+    </div>
+    <ul></ul>
+  </dialog>
+
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
+</body>
+</html>

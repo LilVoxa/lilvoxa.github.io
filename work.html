@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work — Lil Voxa</title>
+  <meta name="description" content="Things Lil Voxa shipped: RustMusic, G.R.A.P., botai, surrealstarter and more, built in Rust end to end.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Work — Lil Voxa">
+  <meta property="og:description" content="Things I shipped, built in Rust end to end.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lilvoxa.github.io/work">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Inter only stands in where San Francisco is not installed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-blood: #880808;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <!-- top bar: open at the top of the page, a floating pill once scrolled; links swap #page with HTMX, the name goes home with a full load -->
+  <header class="topbar" data-top="true">
+    <nav class="topbar-nav text-sm" aria-label="Primary" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top">
+      <a href="./" hx-boost="false" class="topbar-brand">Lil Voxa</a>
+      <div class="topbar-links flex items-center">
+        <a href="work" data-nav class="topbar-link">Work</a>
+        <a href="about" data-nav class="topbar-link">About</a>
+        <a href="cv" data-nav class="topbar-link">CV</a>
+      </div>
+      <div class="topbar-actions flex items-center gap-1">
+        <button data-palette type="button" class="topbar-k hidden md:block" aria-label="Open the command palette">⌘K</button>
+        <a href="contact" data-nav class="btn btn-sm btn-red">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="page" class="page" hx-history-elt>
+    <section class="wrap page-body">
+      <div class="reveal mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-6">
+        <h1 class="headline">Things I shipped.</h1>
+        <p class="muted max-w-sm">Open a project for the details. Each one loads on demand with HTMX: no framework, no bundle.</p>
+      </div>
+
+      <div class="work reveal">
+        <!-- RustMusic: the feature tile -->
+        <button type="button" hx-get="projects/rustmusic.html" hx-target="#modal-body" class="tile tile-btn feature">
+          <div>
+            <img class="app-icon" src="https://raw.githubusercontent.com/LilVoxa/RustMusic/main/assets/icon.png" width="64" height="64" alt="" loading="lazy" onerror="this.remove()">
+            <h2 class="tile-title">RustMusic</h2>
+            <p class="feature-tag">Your music, on your computer. Nothing in the way.</p>
+            <p class="tile-text max-w-md">A desktop music player for the files you already have. No account, no subscription, works offline, with its own little HTTP server inside.</p>
+            <p class="tile-meta mt-6 justify-start"><span>Desktop app · Rust · egui</span><span class="accent">v6.3.0</span></p>
+            <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+          </div>
+          <div class="shot">
+            <img src="https://raw.githubusercontent.com/LilVoxa/RustMusic/main/docs/screenshots/home.png" width="1280" height="800" loading="lazy"
+                 alt="RustMusic's home page in the dark theme: recently added albums, tracks and the floating player" onerror="this.parentNode.hidden=true">
+          </div>
+        </button>
+
+        <button type="button" hx-get="projects/grap.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Web + desktop · Rust · egui</span><span class="accent">v0.2.0</span></p>
+          <h2 class="tile-title">G.R.A.P.</h2>
+          <p class="tile-text">Goal, Routine And Progress. Habits and goals, one codebase for the browser, Windows, macOS and Linux.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+        </button>
+
+        <button type="button" hx-get="projects/botai.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Discord · Rust · Claude</span></p>
+          <h2 class="tile-title">botai</h2>
+          <p class="tile-text">An AI bot that runs a whole Discord server by conversation, and can write its own new features.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+        </button>
+
+        <button type="button" hx-get="projects/surrealstarter.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>API · Axum · SurrealDB</span></p>
+          <h2 class="tile-title">surrealstarter</h2>
+          <p class="tile-text">A production-shaped Rust API starter: OAuth2, sessions, rate limiting, tracing, error handling.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+        </button>
+
+        <button type="button" hx-get="projects/more.html" hx-target="#modal-body" class="tile tile-btn">
+          <p class="tile-meta"><span>Tools · CLI · Web</span></p>
+          <h2 class="tile-title">And more.</h2>
+          <p class="tile-text">My Neovim workflow, a zero-dependency naval battle, web front-ends, and private client work.</p>
+          <p class="tile-open">Open<span class="chev" aria-hidden="true">›</span></p>
+        </button>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer class="footer">
+        <span>© 2026 Lil Voxa · made with HTML, HTMX &amp; Tailwind · #880808</span>
+        <span>psst — type <b>rust</b></span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- project modal (filled by HTMX) -->
+  <dialog id="modal" class="modal" aria-label="Project">
+    <div class="modal-scroll">
+      <button data-close type="button" class="icon-btn" aria-label="Close">✕</button>
+      <div id="modal-body">
+        <p class="modal-loading">Loading…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- command palette -->
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <div class="palette-head">
+      <span class="accent">›</span>
+      <input placeholder="type a command: work, about, cv, rust…" aria-label="Command">
+    </div>
+    <ul></ul>
+  </dialog>
+
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
+</body>
+</html>
