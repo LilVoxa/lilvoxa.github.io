@@ -182,7 +182,6 @@
     { k: "work", d: "Selected projects", run: () => go("./", "#work") },
     { k: "cv", d: "Open the CV (print-ready)", run: () => go("cv.html") },
     { k: "print cv", d: "Save the CV as PDF", run: () => go("cv.html?print=1") },
-    { k: "partners", d: "How I work with partners", run: () => go("./", "#partners") },
     { k: "contact", d: "Get in touch", run: () => go("./", "#contact") },
     { k: "x", d: "x.com/lilvoxa", run: () => open("https://x.com/lilvoxa", "_blank") },
     { k: "kick", d: "kick.com/lilvoxa", run: () => open("https://kick.com/lilvoxa", "_blank") },

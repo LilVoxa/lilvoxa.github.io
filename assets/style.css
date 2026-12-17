@@ -202,11 +202,6 @@ body {
 .lang-bar { height: 100%; width: 0; border-radius: 4px; background: #6e6e73; transition: width 1.4s var(--ease); }
 .lang-bar.is-rust { background: var(--blood); }
 
-/* partners */
-.partners { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) { .partners { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-.partners h3 { font-size: 1.3125rem; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
-.partners p { margin-top: 10px; color: var(--muted); }
 
 /* contact + footer */
 .contact { text-align: center; }
