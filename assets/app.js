@@ -5,6 +5,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // the home page lives at the bare address: an old link to index.html is tidied in place
+  if (/\/index\.html$/.test(location.pathname)) history.replaceState(history.state, "", location.pathname.replace(/index\.html$/, "") + location.search + location.hash);
+
   htmx.config.globalViewTransitions = true;
   htmx.config.scrollIntoViewOnBoost = false;
 
@@ -175,12 +178,12 @@
 
   /* ---------- command palette: Ctrl/⌘ + K ---------- */
   const commands = [
-    { k: "home", d: "Back to the top", run: () => go("index.html", "#top") },
-    { k: "work", d: "Selected projects", run: () => go("index.html", "#work") },
+    { k: "home", d: "Back to the top", run: () => go("./", "#top") },
+    { k: "work", d: "Selected projects", run: () => go("./", "#work") },
     { k: "cv", d: "Open the CV (print-ready)", run: () => go("cv.html") },
     { k: "print cv", d: "Save the CV as PDF", run: () => go("cv.html?print=1") },
-    { k: "partners", d: "How I work with partners", run: () => go("index.html", "#partners") },
-    { k: "contact", d: "Get in touch", run: () => go("index.html", "#contact") },
+    { k: "partners", d: "How I work with partners", run: () => go("./", "#partners") },
+    { k: "contact", d: "Get in touch", run: () => go("./", "#contact") },
     { k: "x", d: "x.com/lilvoxa", run: () => open("https://x.com/lilvoxa", "_blank") },
     { k: "kick", d: "kick.com/lilvoxa", run: () => open("https://kick.com/lilvoxa", "_blank") },
     { k: "twitch", d: "twitch.tv/lilvoxa", run: () => open("https://www.twitch.tv/lilvoxa", "_blank") },
@@ -189,7 +192,7 @@
     { k: "rust", d: "Rewrite it in Rust", run: () => crabs() },
   ];
   const go = (page, hash = "") => {
-    const here = location.pathname.endsWith(page) || (page === "index.html" && /\/$/.test(location.pathname));
+    const here = page === "./" ? /\/(index\.html)?$/.test(location.pathname) : location.pathname.endsWith(page);
     if (here && hash) { $(hash)?.scrollIntoView({ behavior: "smooth" }); return; }
     location.href = page + hash;
   };
