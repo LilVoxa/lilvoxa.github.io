@@ -88,6 +88,9 @@ body {
 .btn-blood:active { transform: scale(.97); }
 .btn-gray { background: var(--raised); color: var(--text); }
 .btn-gray:hover { background: var(--raised-hover); }
+.btn-icon { width: 56px; min-height: 56px; padding: 0; border-radius: 50%; }
+.btn-icon svg { display: block; }
+@media (max-width: 480px) { .btn-icon { width: 48px; min-height: 48px; } }
 .magnetic { will-change: transform; }
 
 /* ---------- top bar: open at the top, a borderless pill once scrolled ---------- */
