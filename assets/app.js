@@ -71,15 +71,15 @@
     const base = {};
     els.forEach((el) => {
       const k = el.dataset.gh, v = el.dataset.known;
-      if (k === "pushed" && v && !isNaN(Date.parse(v))) { base.pushed = v; if (el.dataset.knownRepo) base.repo = el.dataset.knownRepo; }
+      if (k === "pushed" && v && !isNaN(Date.parse(v))) base.pushed = v;
       if (k === "repos" && /^\d+$/.test(v || "")) base.repos = +v;
     });
     const at = (d) => (d && d.pushed && !isNaN(Date.parse(d.pushed)) ? Date.parse(d.pushed) : null);
-    // a last push only moves forward: the latest timestamp wins and its repository name travels with it
-    // (on a tie, the answer that knows the name wins); the repo count comes from the first answer that has one
+    // a last push only moves forward: the latest timestamp wins;
+    // the repo count comes from the first answer that has one
     const merge = (...ds) => {
-      const top = ds.filter((d) => at(d) != null).sort((a, b) => at(a) - at(b) || !!a.repo - !!b.repo).pop();
-      return { repos: ds.map((d) => d && d.repos).find((n) => n != null), pushed: top && top.pushed, repo: top && typeof top.repo === "string" ? top.repo : undefined };
+      const top = ds.filter((d) => at(d) != null).sort((a, b) => at(a) - at(b)).pop();
+      return { repos: ds.map((d) => d && d.repos).find((n) => n != null), pushed: top && top.pushed };
     };
     const show = (d) => d && els.forEach((el) => {
       const k = el.dataset.gh;
@@ -90,7 +90,6 @@
         const u = document.createElement("span");
         u.className = "stat-unit"; u.textContent = " " + unit;
         el.append(u);
-        $$("[data-gh-repo]", scope).forEach((r) => (r.textContent = d.repo ? " · " + d.repo : ""));
       } else if (k === "repos" && d.repos != null) el.textContent = d.repos;
     });
     let last = keep("localStorage", "gh-last"), data = keep("sessionStorage", "gh");
@@ -101,7 +100,7 @@
         const r = res.ok ? await res.json() : null;
         if (Array.isArray(r)) {
           const top = r.filter((x) => x && x.pushed_at && !isNaN(Date.parse(x.pushed_at))).sort((a, b) => Date.parse(a.pushed_at) - Date.parse(b.pushed_at)).pop();
-          keep("sessionStorage", "gh", data = { repos: r.length, pushed: top && top.pushed_at, repo: top && typeof top.name === "string" ? top.name : undefined });
+          keep("sessionStorage", "gh", data = { repos: r.length, pushed: top && top.pushed_at });
         }
       } catch {}
     }
